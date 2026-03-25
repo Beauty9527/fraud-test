@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安全提醒</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff7e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 24px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        h1 {
+            color: #f0ad4e;
+        }
+        .warning {
+            color: #d9534f;
+            font-weight: bold;
+        }
+        ul {
+            text-align: left;
+        }
+        button {
+            background-color: #5bc0de;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #31b0d5;
+        }
+        .student-id {
+            background-color: #f9f2f4;
+            padding: 8px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-family: monospace;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>⚠️ 这是一次模拟演练</h1>
+        <p>你刚才点击的链接是<span class="warning">校园反诈教育演练</span>的一部分，并非真实的学分异常通知。</p>
+        <p>如果你真的收到类似短信或链接，请牢记：</p>
+        <ul>
+            <li>不要轻易点击陌生链接</li>
+            <li>不要向任何人透露验证码或密码</li>
+            <li>遇到可疑情况，第一时间联系辅导员或保卫处</li>
+        </ul>
+        <p>感谢参与本次演练！</p>
+        <div id="studentIdDisplay" class="student-id"></div>
+        <button id="submitBtn">我已明白，参与统计</button>
+        <p style="font-size: 12px; color: #888;">点击按钮后，学号会自动填入表单，只需点击提交即可。</p>
+    </div>
+    <script>
+        // 从URL获取学号
+        const urlParams = new URLSearchParams(window.location.search);
+        const uid = urlParams.get('uid');
+        const displayDiv = document.getElementById('studentIdDisplay');
+        if (uid) {
+            displayDiv.innerHTML = '你的学号：' + uid + '<br>（本次演练已记录，请继续点击下方按钮完成统计）';
+        } else {
+            displayDiv.innerHTML = '（未检测到学号，可能是直接访问了本页）';
+        }
+
+        // 设置按钮跳转 - 自动预填学号
+        const submitBtn = document.getElementById('submitBtn');
+      
+        const baseUrl = 'https://365.kdocs.cn/l/coufwgauY9Fq';
+        submitBtn.onclick = function() {
+            let targetUrl = baseUrl + (uid ? encodeURIComponent(uid) : '');
+            window.open(targetUrl, '_blank');
+        };
+    </script>
+</body>
+</html>
